@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 Countdown | Rajeshwar Mishra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0c0c2e, #1a1a4a);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff9d00, #ff0058);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 88, 0.3);
+        }
+
+        .designer-credit {
+            font-size: 1rem;
+            color: #aaa;
+            text-align: right;
+        }
+
+        .designer-credit span {
+            color: #ff9d00;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .current-year {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .year-display {
+            font-size: 8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff0058, #ff9d00, #00ff95);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 88, 0.5);
+            line-height: 1;
+        }
+
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 157, 0, 0.7);
+        }
+
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #ff9d00;
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px 15px;
+            min-width: 150px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(255, 0, 88, 0.2);
+            border-color: rgba(255, 0, 88, 0.3);
+        }
+
+        .countdown-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ff9d00;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 157, 0, 0.5);
+        }
+
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .year-progress {
+            margin-top: 30px;
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+
+        .progress-title {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0058, #ff9d00);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .message-section {
+            text-align: center;
+            padding: 40px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #00ff95;
+        }
+
+        .new-year-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .resolution-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .resolution-form h3 {
+            color: #ff9d00;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, #ff0058, #ff9d00);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 0, 88, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .footer-name {
+            color: #ff9d00;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff9d00;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .year-display {
+                font-size: 5rem;
+            }
+            
+            .greeting {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 120px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            .designer-credit {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.9rem;
+            }
+            
+            .year-display {
+                font-size: 3.5rem;
+            }
+            
+            .greeting {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fireworks and confetti elements -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">Happy New Year 2026</div>
+            <div class="designer-credit">Designed by <span>Rajeshwar Mishra</span></div>
+        </header>
+
+        <section class="hero">
+            <div class="current-year" id="current-year-display">Current Year: 2025</div>
+            <div class="year-display" id="next-year">2026</div>
+            <div class="greeting" id="greeting">Countdown to 2026!</div>
+            
+            <div class="countdown-container">
+                <h2 class="countdown-title">Countdown to New Year 2026</h2>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <!-- Year Progress Bar -->
+                <div class="year-progress">
+                    <div class="progress-title">2025 Progress</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="yearProgress"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Jan 2025</span>
+                        <span id="currentDate">Today</span>
+                        <span>Dec 2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <h2 class="message-title">New Year 2026 Message</h2>
+            <p class="new-year-message">
+                As 2025 progresses, we eagerly await the arrival of 2026 with hope and excitement. 
+                A new year brings fresh opportunities, renewed energy, and the chance to start anew. 
+                May 2026 be filled with joy, success, prosperity, and fulfillment of all your dreams. 
+                Wishing you a spectacular year ahead!
+            </p>
+            
+            <div class="resolution-form">
+                <h3>Set Your 2026 Resolution</h3>
+                <form id="resolutionForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resolution">Your Resolution for 2026</label>
+                        <textarea id="resolution" placeholder="What do you want to achieve in 2026?" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Save My 2026 Resolution</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>Wishing you a joyful and prosperous New Year 2026!</p>
+            <p>Website designed with ❤️ by <span class="footer-name">Rajeshwar Mishra</span></p>
+            <p>© 2025 - 2026 New Year Countdown | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set target date for New Year 2026
+        const newYear2026 = new Date('January 1, 2026 00:00:00').getTime();
+        
+        // Get current date
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const nextYear = currentYear + 1;
+        
+        // Update year displays
+        document.getElementById('current-year-display').textContent = `Current Year: ${currentYear}`;
+        document.getElementById('next-year').textContent = nextYear;
+        
+        // Calculate year progress for 2025
+        function updateYearProgress() {
+            const now = new Date();
+            const startOf2025 = new Date(2025, 0, 1); // Jan 1, 2025
+            const endOf2025 = new Date(2026, 0, 1); // Jan 1, 2026
+            const totalYear = endOf2025 - startOf2025;
+            const elapsed = now - startOf2025;
+            const progress = (elapsed / totalYear) * 100;
+            
+            // Ensure progress doesn't exceed 100%
+            const safeProgress = Math.min(Math.max(progress, 0), 100);
+            document.getElementById('yearProgress').style.width = `${safeProgress}%`;
+            
+            // Format current date
+            const options = { month: 'short', day: 'numeric' };
+            const currentDateStr = now.toLocaleDateString('en-US', options);
+            document.getElementById('currentDate').textContent = currentDateStr;
+        }
+        
+        // Update greeting based on time
+        function updateGreeting() {
+            const hour = now.getHours();
+            let greeting = "Countdown to 2026!";
+            
+            if (hour < 12) {
+                greeting = "Good Morning! Countdown to 2026!";
+            } else if (hour < 18) {
+                greeting = "Good Afternoon! Countdown to 2026!";
+            } else {
+                greeting = "Good Evening! Countdown to 2026!";
+            }
+            
+            document.getElementById('greeting').textContent = greeting;
+        }
+        
+        // Countdown function
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeLeft = newYear2026 - now;
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Display the results
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // If countdown is over
+            if (timeLeft < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector('.countdown-title').textContent = "Happy New Year 2026!";
+                document.querySelector('.greeting').textContent = "Welcome to 2026!";
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+            }
+        }
+        
+        // Create fireworks and confetti
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            
+            // Create multiple fireworks
+            for (let i = 0; i < 30; i++) {
+                // Firework particles
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                firework.style.left = `${Math.random() * 100}%`;
+                firework.style.top = `${Math.random() * 100}%`;
+                firework.style.backgroundColor = getRandomColor();
+                firework.style.boxShadow = `0 0 10px ${getRandomColor()}`;
+                fireworksContainer.appendChild(firework);
+                
+                // Animate firework
+                animateFirework(firework);
+                
+                // Create confetti
+                if (i % 3 === 0) {
+                    createConfetti();
+                }
+            }
+        }
+        
+        function createConfetti() {
+            const fireworksContainer = document.getElementById('fireworks');
+            
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = getRandomColor();
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                fireworksContainer.appendChild(confetti);
+                
+                // Animate confetti
+                animateConfetti(confetti);
+            }
+        }
+        
+        function animateFirework(element) {
+            let size = 5;
+            let opacity = 1;
+            let posX = parseFloat(element.style.left);
+            let posY = parseFloat(element.style.top);
+            
+            const interval = setInterval(() => {
+                size += 1;
+                opacity -= 0.05;
+                posX += (Math.random() - 0.5) * 2;
+                posY += (Math.random() - 0.5) * 2;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.opacity = opacity;
+                element.style.left = `${posX}%`;
+                element.style.top = `${posY}%`;
+                
+                if (opacity <= 0) {
+                    clearInterval(interval);
+                    element.remove();
+                }
+            }, 50);
+        }
+        
+        function animateConfetti(element) {
+            let posY = parseFloat(element.style.top);
+            let rotation = 0;
+            
+            const interval = setInterval(() => {
+                posY += 1;
+                rotation += 5;
+                
+                element.style.top = `${posY}%`;
+                element.style.transform = `rotate(${rotation}deg)`;
+                
+                if (posY > 100) {
+                    clearInterval(interval);
+                    element.remove();
+                }
+            }, 50);
+        }
+        
+        function getRandomColor() {
+            const colors = ['#ff0058', '#ff9d00', '#00ff95', '#0095ff', '#9500ff'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Handle resolution form submission
+        document.getElementById('resolutionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const resolution = document.getElementById('resolution').value;
+            
+            // In a real app, you would save this to a database
+            // For now, we'll just show an alert and clear the form
+            alert(`Thank you ${name}! Your resolution for 2026 has been recorded. Wishing you the best in achieving it!`);
+            
+            // Clear the form
+            document.getElementById('resolutionForm').reset();
+            
+            // Create celebration effect
+            createFireworks();
+        });
+        
+        // Initialize
+        updateGreeting();
+        updateYearProgress();
+        updateCountdown();
+        
+        // Update countdown every second
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+        // Update progress bar every minute
+        setInterval(updateYearProgress, 60000);
+        
+        // Create initial fireworks
+        createFireworks();
+        
+        // Create fireworks periodically
+        setInterval(createFireworks, 5000);
+        
+        // Create confetti periodically
+        setInterval(createConfetti, 3000);
+    </script>
+</body>
+</html>
